@@ -1,6 +1,6 @@
 # RHEL KVM の Cockpit に「vGPU 管理」を追加する
 
-新規導入と更新には `vgpu-web-cockpit-addon-rhel-kvm.zip` を使用します。追加するのは Cockpit の画面、GPU 構成用ヘルパー、ホスト起動時の復元サービスです。接続先、HTTPS 証明書、ログインは対象ホストの Cockpit を使用します。 [Cockpit のパッケージ仕様](https://docs.cockpit-project.org/cockpit-guide/364/guide/packages.html)
+新規導入と更新には `vgpu-cockpit-ui-rhel-kvm-ja-v1.zip` を使用します。追加するのは Cockpit の画面、GPU 構成用ヘルパー、ホスト起動時の復元サービスです。接続先、HTTPS 証明書、ログインは対象ホストの Cockpit を使用します。 [Cockpit のパッケージ仕様](https://docs.cockpit-project.org/cockpit-guide/364/guide/packages.html)
 
 ## 前提
 
@@ -13,7 +13,7 @@
 ZIP を対象ホストの `~/Downloads` に転送します。sudo を使える一般ユーザーでホストにログインし、次を実行します。
 
 ```bash
-vgpu_root="$HOME/Downloads/vgpu-web-cockpit-addon-rhel-kvm"
+vgpu_root="$HOME/Downloads/vgpu-cockpit-ui-rhel-kvm-ja-v1"
 python3 -m zipfile -e "$vgpu_root.zip" "$vgpu_root" &&
 bash "$vgpu_root/vgpu-web/deploy/install-cockpit.sh"
 ```

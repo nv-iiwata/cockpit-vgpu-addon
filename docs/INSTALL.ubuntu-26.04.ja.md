@@ -24,10 +24,10 @@ sudo virsh --connect qemu:///system list --all
 
 ## 2. アドオンを導入する
 
-`vgpu-web-cockpit-addon-ubuntu-26.04-ja.zip` を Ubuntu ホストの `~/Downloads` に転送します。sudo を使える一般ユーザーで実行します。
+`vgpu-cockpit-ui-ubuntu-kvm-ja-v1.zip` を Ubuntu ホストの `~/Downloads` に転送します。sudo を使える一般ユーザーで実行します。
 
 ```bash
-vgpu_root="$HOME/Downloads/vgpu-web-cockpit-addon-ubuntu-26.04-ja"
+vgpu_root="$HOME/Downloads/vgpu-cockpit-ui-ubuntu-kvm-ja-v1"
 python3 -m zipfile -e "$vgpu_root.zip" "$vgpu_root" &&
 bash "$vgpu_root/vgpu-web/deploy/install-cockpit-ubuntu.sh"
 ```

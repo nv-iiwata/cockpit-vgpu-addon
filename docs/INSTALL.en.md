@@ -1,6 +1,6 @@
 # Add vGPU Management to Cockpit on RHEL KVM
 
-Use `vgpu-web-cockpit-addon-rhel-kvm-en.zip` to add the **vGPU Management** page, a host configuration helper, and a boot-time restore service to an existing RHEL KVM host. Use the host's existing Cockpit URL, TLS certificate, and sign-in. [Cockpit package documentation](https://docs.cockpit-project.org/cockpit-guide/364/guide/packages.html)
+Use `vgpu-cockpit-ui-rhel-kvm-en-v1.zip` to add the **vGPU Management** page, a host configuration helper, and a boot-time restore service to an existing RHEL KVM host. Use the host's existing Cockpit URL, TLS certificate, and sign-in. [Cockpit package documentation](https://docs.cockpit-project.org/cockpit-guide/364/guide/packages.html)
 
 ## Prerequisites
 
@@ -13,7 +13,7 @@ Use `vgpu-web-cockpit-addon-rhel-kvm-en.zip` to add the **vGPU Management** page
 Copy the ZIP to `~/Downloads` on the target host. Sign in with a regular user account that can run `sudo`, then run the following commands.
 
 ```bash
-vgpu_root="$HOME/Downloads/vgpu-web-cockpit-addon-rhel-kvm-en"
+vgpu_root="$HOME/Downloads/vgpu-cockpit-ui-rhel-kvm-en-v1"
 python3 -m zipfile -e "$vgpu_root.zip" "$vgpu_root" &&
 bash "$vgpu_root/vgpu-web/deploy/install-cockpit.sh"
 ```

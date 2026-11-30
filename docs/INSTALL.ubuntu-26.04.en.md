@@ -24,10 +24,10 @@ sudo virsh --connect qemu:///system list --all
 
 ## 2. Install the add-on
 
-Copy `vgpu-web-cockpit-addon-ubuntu-26.04-en.zip` to `~/Downloads` on the Ubuntu host. Run the installer from a regular account with sudo access.
+Copy `vgpu-cockpit-ui-ubuntu-kvm-en-v1.zip` to `~/Downloads` on the Ubuntu host. Run the installer from a regular account with sudo access.
 
 ```bash
-vgpu_root="$HOME/Downloads/vgpu-web-cockpit-addon-ubuntu-26.04-en"
+vgpu_root="$HOME/Downloads/vgpu-cockpit-ui-ubuntu-kvm-en-v1"
 python3 -m zipfile -e "$vgpu_root.zip" "$vgpu_root" &&
 bash "$vgpu_root/vgpu-web/deploy/install-cockpit-ubuntu.sh"
 ```
