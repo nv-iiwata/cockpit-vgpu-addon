@@ -39,6 +39,11 @@ KVM ホストの OS と利用する言語に合わせて ZIP を選択してく�
 | Ubuntu 26.04 LTS KVM | 日本語 | [Download ZIP](dist/vgpu-cockpit-ui-ubuntu-kvm-ja-v1.zip?raw=true) | [導入・更新手順](docs/INSTALL.ubuntu-26.04.ja.md) |
 | Ubuntu 26.04 LTS KVM | English | [Download ZIP](dist/vgpu-cockpit-ui-ubuntu-kvm-en-v1.zip?raw=true) | [Install and upgrade](docs/INSTALL.ubuntu-26.04.en.md) |
 
+### Operation overview / 操作概要
+
+- [日本語 PDF](docs/cockpit-vgpu-addon-operation-guide-ja.pdf)
+- [English PDF](docs/cockpit-vgpu-addon-operation-guide-en.pdf)
+
 ## Supported vGPU modes
 
 | Mode | What the add-on manages |
