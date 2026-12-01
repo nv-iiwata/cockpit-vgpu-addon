@@ -2,11 +2,41 @@
 
 新規導入と更新には `vgpu-cockpit-ui-rhel-kvm-ja-v1.zip` を使用します。追加するのは Cockpit の画面、GPU 構成用ヘルパー、ホスト起動時の復元サービスです。接続先、HTTPS 証明書、ログインは対象ホストの Cockpit を使用します。 [Cockpit のパッケージ仕様](https://docs.cockpit-project.org/cockpit-guide/364/guide/packages.html)
 
-## 前提
+## 前提条件
 
-- RHEL KVM ホストの Cockpit にログインでき、構成を変更するユーザーは Cockpit の「管理者アクセス」を利用できること。
-- ホストに Python 3、libvirt（`qemu:///system`）、稼働中の NVIDIA vGPU Manager とドライバーがあること。
+- 対象ホストで KVM と libvirt のシステム接続（`qemu:///system`）を構成済みであること。Python 3 と sudo を使える一般ユーザーを用意します。
+- vGPU の割り当てに使う一般的な KVM VM を事前に作成し、vGPU を割り当てる前の状態でゲスト OS が起動することを確認済みであること。
+- ホスト OS と GPU に対応する NVIDIA vGPU Manager を導入・構成済みで、対象 GPU を認識していること。 [NVIDIA vGPU Manager の構成ガイド](https://docs.nvidia.com/vgpu/21.0/grid-vgpu-user-guide/installing-configuring-grid-vgpu.html)
 - 対象は NVIDIA vendor-specific VFIO の SR-IOV VF を使う **Equal-Size**、対応 GPU での **Mixed-Size**、RTX PRO 6000 / 4500 Blackwell Server Edition での **MIG** です。RHEL 10.2 KVM の場合は、対応する NVIDIA vGPU Manager を使用してください。 [NVIDIA vGPU 21.0 の RHEL KVM サポート表](https://docs.nvidia.com/vgpu/21.0/grid-vgpu-release-notes-red-hat-el-kvm/validated-platforms.html)
+
+アドオンを導入する前に、GPU の認識、vGPU Manager の稼働（`active`）、作成済み VM の表示を確認します。
+
+```bash
+nvidia-smi -L
+systemctl is-active nvidia-vgpu-mgr.service
+sudo virsh --connect qemu:///system list --all
+```
+
+## 0. Cockpit を導入し、操作を確認する
+
+以下を対象ホストで実行します。Cockpit が導入済みの場合は、必要なパッケージだけを追加してください。`cockpit-machines` は既存の VM を Cockpit の「仮想マシン」画面から確認するために使用します。 [Red Hat の Web コンソール導入手順](https://docs.redhat.com/ja/documentation/red_hat_enterprise_linux/10/html/managing_systems_in_the_rhel_web_console/getting-started-with-the-rhel-web-console) · [Red Hat の仮想マシン用プラグイン](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/configuring_and_managing_linux_virtual_machines/preparing-rhel-to-host-virtual-machines)
+
+```bash
+sudo dnf install cockpit cockpit-machines
+sudo systemctl enable --now cockpit.socket
+systemctl is-active cockpit.socket
+```
+
+firewalld が有効でリモート接続を遮断している場合は、管理ネットワークに対応するゾーンで `cockpit` サービスを許可します。次の `internal` は例です。実際のゾーンは `sudo firewall-cmd --get-active-zones` で確認してください。
+
+```bash
+sudo firewall-cmd --zone=internal --add-service=cockpit --permanent
+sudo firewall-cmd --reload
+```
+
+1. `systemctl is-active` の結果が `active` であることを確認します。
+2. 管理端末のブラウザーで `https://<KVMホストのFQDNまたはIP>:9090/` を開き、ホストの一般ユーザーでログインします。
+3. 「概要」で対象ホストを確認し、「仮想マシン」に事前作成した VM が表示されることを確認します。vGPU の変更を行うユーザーは、Cockpit の管理アクセスに切り替えられることも確認します。
 
 ## 1. 導入
 

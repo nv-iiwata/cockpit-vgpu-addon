@@ -4,9 +4,39 @@ Use `vgpu-cockpit-ui-rhel-kvm-en-v1.zip` to add the **vGPU Management** page, a 
 
 ## Prerequisites
 
-- Cockpit is running on the target host. Users who configure vGPUs can switch to **Administrative access** in Cockpit.
-- Python 3, libvirt (`qemu:///system`), NVIDIA vGPU Manager, and the NVIDIA driver are already installed and configured.
+- Configure KVM and libvirt's system connection (`qemu:///system`) on the target host. Have Python 3 and a regular account with sudo access available.
+- Create a standard KVM VM for vGPU testing and verify that its guest OS boots before assigning a vGPU.
+- Install and configure an NVIDIA vGPU Manager compatible with the host OS and GPU. Confirm that it detects the target GPU. [NVIDIA vGPU Manager configuration guide](https://docs.nvidia.com/vgpu/21.0/grid-vgpu-user-guide/installing-configuring-grid-vgpu.html)
 - The add-on manages **Equal-Size**, **Mixed-Size** on capable GPUs, and **MIG** on RTX PRO 6000 and 4500 Blackwell Server Edition. All use SR-IOV VFs with NVIDIA vendor-specific VFIO. For RHEL 10.2 KVM, use a compatible NVIDIA vGPU Manager. [NVIDIA vGPU 21.0 RHEL KVM support matrix](https://docs.nvidia.com/vgpu/21.0/grid-vgpu-release-notes-red-hat-el-kvm/validated-platforms.html)
+
+Before installing the add-on, verify that the GPU is listed, the vGPU Manager service is `active`, and the existing VM is shown.
+
+```bash
+nvidia-smi -L
+systemctl is-active nvidia-vgpu-mgr.service
+sudo virsh --connect qemu:///system list --all
+```
+
+## 0. Install and verify Cockpit
+
+Run the following on the target host. The `cockpit-machines` package adds the **Virtual machines** page for checking your existing VMs. [Red Hat web console setup](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_systems_in_the_rhel_web_console/getting-started-with-the-rhel-web-console) · [Red Hat VM plugin setup](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/configuring_and_managing_linux_virtual_machines/preparing-rhel-to-host-virtual-machines)
+
+```bash
+sudo dnf install cockpit cockpit-machines
+sudo systemctl enable --now cockpit.socket
+systemctl is-active cockpit.socket
+```
+
+If firewalld is active and blocks remote access, allow the `cockpit` service in the zone for your management network. Replace the example zone `internal` with the appropriate zone from `sudo firewall-cmd --get-active-zones`.
+
+```bash
+sudo firewall-cmd --zone=internal --add-service=cockpit --permanent
+sudo firewall-cmd --reload
+```
+
+1. Confirm that `systemctl is-active` reports `active`.
+2. From your management workstation, open `https://<KVM-host-FQDN-or-IP>:9090/` and sign in with a regular host user account.
+3. In **Overview**, check that you are on the intended host. Open **Virtual machines** and verify that your existing test VM appears. If you will change vGPU settings, verify that you can switch to **Administrative access**.
 
 ## 1. Install the add-on
 
